@@ -4,8 +4,8 @@ SCRIPT_REPO="https://github.com/FFmpeg/nv-codec-headers.git"
 SCRIPT_COMMIT="eddcea9e27f6b772057c9b3f87de2cc1737faffc"
 
 SCRIPT_REPO2="https://github.com/FFmpeg/nv-codec-headers.git"
-SCRIPT_COMMIT2="ced4f8eba3ba5dd431932cba17928f0dffdaeb2b"
-SCRIPT_BRANCH2="sdk/13.0"
+SCRIPT_COMMIT2="7c8e7fc751f803c672b42c37d9199c8a4f98b327"
+SCRIPT_BRANCH2="sdk/12.1"
 
 SCRIPT_REPO3="https://github.com/FFmpeg/nv-codec-headers.git"
 SCRIPT_COMMIT3="833faee5f7b8d3f56444347c587f4aed11ee213f"
@@ -24,12 +24,11 @@ ffbuild_dockerdl() {
 }
 
 ffbuild_dockerbuild() {
+    # ErsatzTV pins sdk/12.1 (driver 530.41+) for R535 GRID/vGPU; next's NVENC probe requires the same version
     if (( $FFVER < 800 )); then
         cd ffnvcodec3
-    elif (( $FFVER <= 801 )); then
-        cd ffnvcodec2
     else
-        cd ffnvcodec
+        cd ffnvcodec2
     fi
 
     make PREFIX="$FFBUILD_PREFIX" DESTDIR="$FFBUILD_DESTDIR" install
