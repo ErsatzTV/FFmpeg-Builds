@@ -27,7 +27,7 @@ permissions:
 
 env:
   DOCKER_BUILDKIT: 1
-  VARIANT: gpl 8.1
+  VARIANT: gpl 9.1
 
 # No untagged-image cleanup: release lock files pin these images by digest, and
 # every build is also tagged <commit>-<run> so no digest is ever left untagged.
