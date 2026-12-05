@@ -10,7 +10,7 @@ What this fork adds on top of BtbN's recipes:
 
 - `build.sh` release mode (`FFBUILD_RELEASE=1`): requires a digest-pinned dependency image, the
   expected upstream commit, an explicit patch directory (`FFMPEG_PATCHES_DIR`) and version suffix.
-- `.github/workflows/deps.yml`: builds and publishes only the `gpl 8.1` dependency images for
+- `.github/workflows/deps.yml`: builds and publishes only the `gpl 9.1` dependency images for
   win64, linux64 and linuxarm64, and exports their digests as `images.lock.json`. There are no
   scheduled or release builds.
 - Dependency changes: libva pinned to 2.20.0 (`scripts.d/50-vaapi/50-libva.sh`) so linux64 builds
@@ -85,6 +85,6 @@ Available variants:
 * `nonfree-shared` Same again, but with the nonfree set of dependencies.
 
 All of those can be optionally combined with any combination of addins:
-* `4.4`/`5.0`/`5.1`/`6.0`/`6.1`/`7.0`/`7.1` to build from the respective release branch instead of master.
+* `4.4`/`5.0`/`5.1`/`6.0`/`6.1`/`7.0`/`7.1`/`8.0`/`8.1`/`9.0` to build from the respective release branch instead of master.
 * `debug` to not strip debug symbols from the binaries. This increases the output size by about 250MB.
 * `lto` build all dependencies and ffmpeg with -flto=auto (HIGHLY EXPERIMENTAL, broken for Windows, sometimes works for Linux)

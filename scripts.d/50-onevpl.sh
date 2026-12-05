@@ -1,7 +1,7 @@
 #!/bin/bash
 
 SCRIPT_REPO="https://github.com/intel/libvpl.git"
-SCRIPT_COMMIT="674d015bcb294bc39fa276e99a652ea045423e82"
+SCRIPT_COMMIT="412c5cffe3022d5ebb8a955c3b30afe7bd2e3929"
 
 ffbuild_enabled() {
     [[ $TARGET == *arm64 ]] && return -1
@@ -14,7 +14,7 @@ ffbuild_dockerstage() {
 }
 
 ffbuild_dockerbuild() {
-    curl -fL https://github.com/intel/libvpl/pull/198.patch | git am
+    sed -i 's/^#if _MSC_VER < 1400$/#if defined(_MSC_VER) \&\& _MSC_VER < 1400/' libvpl/src/windows/mfx_dispatcher_defs.h
 
     for patch in /patches/*.patch; do
         echo "Applying $patch"
